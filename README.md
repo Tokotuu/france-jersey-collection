@@ -26,6 +26,18 @@ To edit on the Mac instead: `git pull` first, edit, then commit and `git push`.
 
 Every change is kept in the GitHub history, so an earlier version can be restored.
 
+## Photo names
+
+`year-kit-version-sleeve-number`, for example `2022-home-match-ss-3.jpg`.
+
+- **kit**: `home`, `away`, `third` or `special`. A second one the same year gets a 2: `away2`.
+- **version**: `match` or `stadium`. Left out when both versions share the photo: `2010-home-ss-1.jpg`.
+- **sleeve**: `ss` (short) or `ls` (long).
+- **number**: 1, 2, 3…
+
+The names only keep the folder tidy: a photo shows on the page once it has a line in
+`index.html`, and the order of the lines is the order on the page.
+
 ## Files
 
 ```
