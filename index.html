@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<!--
+HOW TO UPDATE THIS PAGE (edit in any text editor, save, reload the browser)
+
+Status:   change the word after "card" to owned, missing, wanted or returning.
+          The label and colour follow by themselves.
+Rank:     it is the order of the <section> blocks. Move a whole block, from
+          <section> to </section>, up or down: the numbers follow by themselves.
+          Match and Stadium of the same jersey sit in one <section>.
+Text:     change size, note, code and so on directly in the jersey.
+Photos:   put the file in photos/ and copy an <a ...><img ...></a> line with its name
+          (the name appears twice in the line).
+New one:  copy a whole <section>, paste it at its rank, change its content.
+          Card words: status, then match or stadium, then home, away or special,
+          then short or long (sleeve).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My France jersey collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#141d31);--ink:light-dark(#10223a,#e8edf7);--mute:light-dark(#5a6780,#9aa6bd);--line:light-dark(#dfe4ee,#26324a);--blue:#1d3f9a;--red:#e4002b;--want:#e08a00;--ret:#8a5cf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+:focus-visible,.chip:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+
+/* filter bar */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+.lab{font-size:14px;color:var(--mute);margin-right:2px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.tools select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+
+/* the number of jerseys shown, and the ranks, are counted by the browser */
+main{display:flex;flex-direction:column;padding-block:20px 48px;counter-reset:rank shown}
+section{counter-increment:rank}
+.card{counter-increment:shown}
+.rank::before{content:"#" counter(rank)}
+.count{order:-1;color:var(--mute);font-size:14px;margin:0 0 12px}
+.count::before{content:counter(shown)}
+
+/* one jersey: a row of photos, then a row of data */
+.card{--edge:var(--line);margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--edge);border-radius:14px;overflow:hidden}
+.film{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b9c2d6 #fff;background:#fff}
+.ph{flex:none;min-width:120px;cursor:zoom-in}
+.ph:focus-visible{outline-offset:-3px}
+.ph img{display:block;height:240px;width:auto;margin:0 auto}
+.data{display:grid;grid-template-columns:minmax(230px,2fr) minmax(100px,.8fr) minmax(110px,1fr) 92px 92px 64px minmax(180px,1.7fr);gap:12px 16px;align-items:start;padding:14px 16px;border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.top h2{font:800 20px/1.2 Outfit,Inter,sans-serif;margin:0}
+.rank{font-weight:600;font-size:13px;color:#8a6200;background:#fff6dc;border-radius:12px;padding:2px 9px}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:12px;background:light-dark(#e6ecfb,#1e2b4d);color:light-dark(#1d3f9a,#b9c9f5);white-space:nowrap}
+.tag.st{background:light-dark(#f1f2f5,#232c40);color:var(--mute)}
+.design{font-size:13px;color:var(--mute);margin:0}.who .design{margin-top:4px}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:14px;overflow-wrap:anywhere}
+.lb{font-size:12px;color:var(--mute);white-space:nowrap}
+.fld b{font-weight:600}.fld small{font-size:12px;color:var(--mute)}
+.fld small::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#8792a8}
+.fld .verified::before{background:#1f9d55}.fld .user::before{background:#2b6fd6}.fld .unverified::before{background:#e08a00}
+@media(max-width:1200px){.data{grid-template-columns:repeat(5,minmax(0,1fr))}.who,.note{grid-column:1/-1}}
+@media(max-width:700px){.tools{position:static}.ph img{height:180px}.data{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);column-gap:12px}}
+
+/* status: label and colours */
+.status::before{content:"Not owned"}
+.owned .status::before{content:"Owned"}
+.wanted .status::before{content:"Wanted"}
+.returning .status::before{content:"Returning"}
+.wanted{--edge:var(--want)}
+.returning{--edge:var(--ret)}
+.owned{--edge:light-dark(#12b85c,#22e07a);border:4px solid var(--edge)}
+.owned .data{background:light-dark(#d3f5e0,#0f3d25);border-top-color:transparent}
+
+/* filters */
+body:has([value=owned]:checked) .card:not(.owned){display:none}
+body:has([value=missing]:checked) .card:not(.missing){display:none}
+body:has([value=wanted]:checked) .card:not(.wanted){display:none}
+body:has([value=returning]:checked) .card:not(.returning){display:none}
+body:has([value=match]:checked) .card:not(.match){display:none}
+body:has([value=stadium]:checked) .card:not(.stadium){display:none}
+body:has([value=home]:checked) .card:not(.home){display:none}
+body:has([value=away]:checked) .card:not(.away){display:none}
+body:has([value=special]:checked) .card:not(.special){display:none}
+body:has([value=short]:checked) .card:not(.short){display:none}
+body:has([value=long]:checked) .card:not(.long){display:none}
+</style>
+</head>
+<body>
+
+<div class="tools band">
+<div class="wrap">
+<div class="row">
+<span class="lab">Show</span>
+<label class="chip"><input type="radio" name="status" value="all" autocomplete="off" checked>All</label>
+<label class="chip"><input type="radio" name="status" value="owned" autocomplete="off">Owned</label>
+<label class="chip"><input type="radio" name="status" value="missing" autocomplete="off">Missing</label>
+<label class="chip"><input type="radio" name="status" value="wanted" autocomplete="off">Wanted</label>
+<label class="chip"><input type="radio" name="status" value="returning" autocomplete="off">Returning</label>
+</div>
+<div class="row">
+<select aria-label="Version" autocomplete="off"><option value="all">Match and Stadium</option><option value="match" selected>Match</option><option value="stadium">Stadium</option></select>
+<select aria-label="Kit" autocomplete="off"><option value="all" selected>Home, away and special</option><option value="home">Home</option><option value="away">Away</option><option value="special">Special</option></select>
+<select aria-label="Sleeve" autocomplete="off"><option value="all" selected>Any sleeve</option><option value="short">Short sleeve</option><option value="long">Long sleeve</option></select>
+</div>
+</div>
+</div>
+
+<div class="band">
+<main class="wrap">
+
+<section>
+<article class="card owned match away long">
+<div class="film">
+<a class="ph" href="photos/2016-away-ls-front.jpg"><img src="photos/2016-away-ls-front.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-ls-back.jpg"><img src="photos/2016-away-ls-back.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-ls-match-1.png"><img src="photos/2016-away-ls-match-1.png" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-ls-match-2.png"><img src="photos/2016-away-ls-match-2.png" alt="2016 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Long sleeve</span></div>
+<p class="design">White, blue right sleeve, red left sleeve. One star. The tricolour sleeves UEFA didn't allow at Euro 2016</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>819264-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>AeroSwift</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>XL</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits just well. Tag SP17, UPC 091204632333</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match away short">
+<div class="film">
+<a class="ph" href="photos/2016-away-match-1.jpg"><img src="photos/2016-away-match-1.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-10.webp"><img src="photos/2016-away-match-10.webp" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-2.jpg"><img src="photos/2016-away-match-2.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-3.jpg"><img src="photos/2016-away-match-3.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-4.jpg"><img src="photos/2016-away-match-4.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-5.jpg"><img src="photos/2016-away-match-5.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-6.jpg"><img src="photos/2016-away-match-6.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-7.jpg"><img src="photos/2016-away-match-7.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-8.jpg"><img src="photos/2016-away-match-8.jpg" alt="2016 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-match-9.jpg"><img src="photos/2016-away-match-9.jpg" alt="2016 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White, blue right sleeve, red left sleeve. Player-issue code: 729606-100</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>724613-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>AeroSwift</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>XL</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits perfectly. Player-issue version: tag 729606-100, SP17 (SP170811NAG)</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2016-away-stadium-1.jpg"><img src="photos/2016-away-stadium-1.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-2.jpg"><img src="photos/2016-away-stadium-2.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-3.jpg"><img src="photos/2016-away-stadium-3.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-4.jpg"><img src="photos/2016-away-stadium-4.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-5.jpg"><img src="photos/2016-away-stadium-5.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-6.jpg"><img src="photos/2016-away-stadium-6.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-7.jpg"><img src="photos/2016-away-stadium-7.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-8.jpg"><img src="photos/2016-away-stadium-8.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-away-stadium-9.jpg"><img src="photos/2016-away-stadium-9.jpg" alt="2016 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White, blue right sleeve, red left sleeve</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>724614-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match special long">
+<div class="film">
+<a class="ph" href="photos/2019-centenary-match-1.jpg"><img src="photos/2019-centenary-match-1.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-match-2.jpg"><img src="photos/2019-centenary-match-2.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-match-3.jpg"><img src="photos/2019-centenary-match-3.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-match-4.jpg"><img src="photos/2019-centenary-match-4.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-match-5.jpg"><img src="photos/2019-centenary-match-5.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-match-6.jpg"><img src="photos/2019-centenary-match-6.jpg" alt="2019 Centenary Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2019 Centenary</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Long sleeve</span></div>
+<p class="design">Centenary: light blue, tricolour trim, long sleeve only</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>AV6001-480</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>VaporKnit</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium special long">
+<div class="film">
+<a class="ph" href="photos/2019-centenary-stadium-1.jpg"><img src="photos/2019-centenary-stadium-1.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-stadium-2.jpg"><img src="photos/2019-centenary-stadium-2.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-stadium-3.jpg"><img src="photos/2019-centenary-stadium-3.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-stadium-4.jpg"><img src="photos/2019-centenary-stadium-4.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-stadium-5.jpg"><img src="photos/2019-centenary-stadium-5.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2019-centenary-stadium-6.jpg"><img src="photos/2019-centenary-stadium-6.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2019 Centenary</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Long sleeve</span></div>
+<p class="design">Centenary: light blue, tricolour trim, long sleeve only</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>BV1797-480</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2014-home.jpg"><img src="photos/2014-home.jpg" alt="2014 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2014 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Deep blue with white collar</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>578636-410</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT, laser-cut vents</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2014-home.jpg"><img src="photos/2014-home.jpg" alt="2014 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2014 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Deep blue with white collar</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>577926-410</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match home short">
+<div class="film">
+<a class="ph" href="photos/2026-home-match-1.jpg"><img src="photos/2026-home-match-1.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-2.jpg"><img src="photos/2026-home-match-2.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-3.jpg"><img src="photos/2026-home-match-3.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-4.jpg"><img src="photos/2026-home-match-4.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-5.jpg"><img src="photos/2026-home-match-5.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-6.jpg"><img src="photos/2026-home-match-6.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-7.jpg"><img src="photos/2026-home-match-7.jpg" alt="2026 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-match-8.jpg"><img src="photos/2026-home-match-8.jpg" alt="2026 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2026 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Game royal with allover print, copper details (World Cup 2026)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>IB5158-480</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Aero-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits perfectly, nice cut. Bought from Nike</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2026-home-stadium-1.jpg"><img src="photos/2026-home-stadium-1.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-2.jpg"><img src="photos/2026-home-stadium-2.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-3.jpg"><img src="photos/2026-home-stadium-3.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-4.jpg"><img src="photos/2026-home-stadium-4.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-5.jpg"><img src="photos/2026-home-stadium-5.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-6.jpg"><img src="photos/2026-home-stadium-6.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-home-stadium-7.jpg"><img src="photos/2026-home-stadium-7.jpg" alt="2026 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2026 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Game royal with allover print, copper details (World Cup 2026)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>IB5300-480</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match home short">
+<div class="film">
+<a class="ph" href="photos/2022-home-match-1.jpg"><img src="photos/2022-home-match-1.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-2.jpg"><img src="photos/2022-home-match-2.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-3.jpg"><img src="photos/2022-home-match-3.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-4.jpg"><img src="photos/2022-home-match-4.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-5.jpg"><img src="photos/2022-home-match-5.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-6.jpg"><img src="photos/2022-home-match-6.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-7.jpg"><img src="photos/2022-home-match-7.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-8.jpg"><img src="photos/2022-home-match-8.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-9.jpg"><img src="photos/2022-home-match-9.jpg" alt="2022 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-match-10.jpg"><img src="photos/2022-home-match-10.jpg" alt="2022 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2022 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with tonal print, gold details (World Cup 2022)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>DN0625-410</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits perfectly, not too tight, not too loose. Bought from Nike. Tag FA22 (FA220105NAG), UPC 196148395549</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2022-home-stadium-1.jpg"><img src="photos/2022-home-stadium-1.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-2.jpg"><img src="photos/2022-home-stadium-2.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-3.jpg"><img src="photos/2022-home-stadium-3.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-4.jpg"><img src="photos/2022-home-stadium-4.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-5.jpg"><img src="photos/2022-home-stadium-5.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-6.jpg"><img src="photos/2022-home-stadium-6.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-7.jpg"><img src="photos/2022-home-stadium-7.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-8.jpg"><img src="photos/2022-home-stadium-8.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-home-stadium-9.jpg"><img src="photos/2022-home-stadium-9.jpg" alt="2022 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2022 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with tonal print, gold details (World Cup 2022)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>DN0690-410</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match away short">
+<div class="film">
+<a class="ph" href="photos/2026-away-match-1.jpg"><img src="photos/2026-away-match-1.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-2.jpg"><img src="photos/2026-away-match-2.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-3.jpg"><img src="photos/2026-away-match-3.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-4.jpg"><img src="photos/2026-away-match-4.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-5.jpg"><img src="photos/2026-away-match-5.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-6.jpg"><img src="photos/2026-away-match-6.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-7.jpg"><img src="photos/2026-away-match-7.jpg" alt="2026 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-match-8.jpg"><img src="photos/2026-away-match-8.jpg" alt="2026 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2026 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Seafoam green with patina crest</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>IB5200-394</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Aero-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits perfectly, not too tight, not too loose. Bought from Nike. Tag SU26 (SU260901NAC), UPC 198488446332</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2026-away-stadium-1.jpg"><img src="photos/2026-away-stadium-1.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-2.jpg"><img src="photos/2026-away-stadium-2.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-3.jpg"><img src="photos/2026-away-stadium-3.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-4.jpg"><img src="photos/2026-away-stadium-4.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-5.jpg"><img src="photos/2026-away-stadium-5.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-6.jpg"><img src="photos/2026-away-stadium-6.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2026-away-stadium-7.jpg"><img src="photos/2026-away-stadium-7.jpg" alt="2026 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2026 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Seafoam green with patina crest</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>IB5367-394</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2011-home-match-1.png"><img src="photos/2011-home-match-1.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-2.png"><img src="photos/2011-home-match-2.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-3.png"><img src="photos/2011-home-match-3.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-4.png"><img src="photos/2011-home-match-4.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-5.png"><img src="photos/2011-home-match-5.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-6.png"><img src="photos/2011-home-match-6.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-7.png"><img src="photos/2011-home-match-7.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-8.png"><img src="photos/2011-home-match-8.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-9.png"><img src="photos/2011-home-match-9.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-10.png"><img src="photos/2011-home-match-10.png" alt="2011 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-match-11.png"><img src="photos/2011-home-match-11.png" alt="2011 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Blue, navy polo collar, red fold-out cuffs</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2011-home-stadium-1.jpg"><img src="photos/2011-home-stadium-1.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-2.jpg"><img src="photos/2011-home-stadium-2.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-3.jpg"><img src="photos/2011-home-stadium-3.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-4.jpg"><img src="photos/2011-home-stadium-4.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-5.jpg"><img src="photos/2011-home-stadium-5.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-6.jpg"><img src="photos/2011-home-stadium-6.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-7.jpg"><img src="photos/2011-home-stadium-7.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-8.jpg"><img src="photos/2011-home-stadium-8.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-9.jpg"><img src="photos/2011-home-stadium-9.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2011-home-stadium-10.jpg"><img src="photos/2011-home-stadium-10.jpg" alt="2011 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Blue, navy polo collar, red fold-out cuffs</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>406302-405</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2010-home.jpg"><img src="photos/2010-home.jpg" alt="2010 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2010 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with white trim (adidas)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>P41041</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>adidas TechFit (PowerWeb)</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL minimum</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Far too tight, feels like M/S</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2010-home.jpg"><img src="photos/2010-home.jpg" alt="2010 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2010 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with white trim (adidas)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>P41040</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>adidas ClimaCool</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2012-home.png"><img src="photos/2012-home.png" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-1.jpg"><img src="photos/2012-home-match-1.jpg" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-2.jpg"><img src="photos/2012-home-match-2.jpg" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-3.jpg"><img src="photos/2012-home-match-3.jpg" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-4.jpg"><img src="photos/2012-home-match-4.jpg" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-5.jpg"><img src="photos/2012-home-match-5.jpg" alt="2012 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-match-6.jpg"><img src="photos/2012-home-match-6.jpg" alt="2012 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Dark blue, tonal hoops, gold logos (Euro 2012)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>449679-405</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT, heat-applied crest</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Returned the L: fit like a glove, no room. Try XL next time</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2012-home.png"><img src="photos/2012-home.png" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-1.jpg"><img src="photos/2012-home-stadium-1.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-2.jpg"><img src="photos/2012-home-stadium-2.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-3.jpg"><img src="photos/2012-home-stadium-3.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-4.jpg"><img src="photos/2012-home-stadium-4.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-5.jpg"><img src="photos/2012-home-stadium-5.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-6.jpg"><img src="photos/2012-home-stadium-6.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-7.jpg"><img src="photos/2012-home-stadium-7.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-8.jpg"><img src="photos/2012-home-stadium-8.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-9.jpg"><img src="photos/2012-home-stadium-9.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-10.jpg"><img src="photos/2012-home-stadium-10.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-home-stadium-11.jpg"><img src="photos/2012-home-stadium-11.jpg" alt="2012 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Dark blue, tonal hoops, gold logos (Euro 2012)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>449680-405</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2012-away-match-14.png"><img src="photos/2012-away-match-14.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-3.png"><img src="photos/2012-away-match-3.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-4.png"><img src="photos/2012-away-match-4.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-5.png"><img src="photos/2012-away-match-5.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-6.png"><img src="photos/2012-away-match-6.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-7.png"><img src="photos/2012-away-match-7.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-8.png"><img src="photos/2012-away-match-8.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-9.png"><img src="photos/2012-away-match-9.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-10.png"><img src="photos/2012-away-match-10.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-11.png"><img src="photos/2012-away-match-11.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-12.png"><img src="photos/2012-away-match-12.png" alt="2012 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-match-13.png"><img src="photos/2012-away-match-13.png" alt="2012 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">All white, thin navy sleeve bands (Euro 2012)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>449682-105</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2012-away-stadium-1.jpg"><img src="photos/2012-away-stadium-1.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-2.jpg"><img src="photos/2012-away-stadium-2.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-3.jpg"><img src="photos/2012-away-stadium-3.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-4.jpg"><img src="photos/2012-away-stadium-4.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-5.jpg"><img src="photos/2012-away-stadium-5.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-6.jpg"><img src="photos/2012-away-stadium-6.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-7.jpg"><img src="photos/2012-away-stadium-7.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-8.jpg"><img src="photos/2012-away-stadium-8.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-9.jpg"><img src="photos/2012-away-stadium-9.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-10.jpg"><img src="photos/2012-away-stadium-10.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2012-away-stadium-11.jpg"><img src="photos/2012-away-stadium-11.jpg" alt="2012 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">All white, thin navy sleeve bands (Euro 2012)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2010-away.jpg"><img src="photos/2010-away.jpg" alt="2010 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2010 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with navy trim (adidas)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>adidas TechFit (PowerWeb)</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL minimum</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card owned stadium away short">
+<div class="film">
+<a class="ph" href="photos/2010-away.jpg"><img src="photos/2010-away.jpg" alt="2010 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2010 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with red and blue pinstripes and gold trim (adidas). Basic version: P41148</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>P41193</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>adidas ClimaCool</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>XL</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits loose, L would have been better. Keeping it. Tag 11/09 P41193 APU002: genuine replica</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2011-away.jpg"><img src="photos/2011-away.jpg" alt="2011 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2011 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">The marinière: white with navy hoops</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2011-away.jpg"><img src="photos/2011-away.jpg" alt="2011 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2011 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">The marinière: white with navy hoops</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>406303-105</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match home short">
+<div class="film">
+<a class="ph" href="photos/2020-home-match-1.jpg"><img src="photos/2020-home-match-1.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-2.jpg"><img src="photos/2020-home-match-2.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-3.jpg"><img src="photos/2020-home-match-3.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-4.jpg"><img src="photos/2020-home-match-4.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-5.jpg"><img src="photos/2020-home-match-5.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-6.jpg"><img src="photos/2020-home-match-6.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-7.jpg"><img src="photos/2020-home-match-7.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-8.jpg"><img src="photos/2020-home-match-8.jpg" alt="2020 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-match-9.webp"><img src="photos/2020-home-match-9.webp" alt="2020 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2020 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with tonal pattern (Euro 2020)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>CD0586-498</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>VaporKnit</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (a bit tight) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits OK but a bit tight; tag cut, season SU20</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2020-home-stadium-1.jpg"><img src="photos/2020-home-stadium-1.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-2.jpg"><img src="photos/2020-home-stadium-2.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-3.jpg"><img src="photos/2020-home-stadium-3.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-4.jpg"><img src="photos/2020-home-stadium-4.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-5.jpg"><img src="photos/2020-home-stadium-5.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-6.jpg"><img src="photos/2020-home-stadium-6.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-home-stadium-7.jpg"><img src="photos/2020-home-stadium-7.jpg" alt="2020 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2020 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with tonal pattern (Euro 2020)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>CD0700-498</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2018-home-match-1.jpg"><img src="photos/2018-home-match-1.jpg" alt="2018 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-home-match-2.jpg"><img src="photos/2018-home-match-2.jpg" alt="2018 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-home-match-3.jpg"><img src="photos/2018-home-match-3.jpg" alt="2018 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-home-match-4.jpg"><img src="photos/2018-home-match-4.jpg" alt="2018 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-home-match-5.jpg"><img src="photos/2018-home-match-5.jpg" alt="2018 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2018 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Navy with red trim (World Cup 2018)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>893874-451</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>VaporKnit</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2014-away.jpg"><img src="photos/2014-away.jpg" alt="2014 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2014 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with navy trim</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>578639-105</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT, laser-cut vents</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2014-away-stadium-1.jpg"><img src="photos/2014-away-stadium-1.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-2.jpg"><img src="photos/2014-away-stadium-2.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-3.jpg"><img src="photos/2014-away-stadium-3.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-4.jpg"><img src="photos/2014-away-stadium-4.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-5.jpg"><img src="photos/2014-away-stadium-5.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-6.jpg"><img src="photos/2014-away-stadium-6.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-7.jpg"><img src="photos/2014-away-stadium-7.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-8.jpg"><img src="photos/2014-away-stadium-8.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-9.jpg"><img src="photos/2014-away-stadium-9.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-10.jpg"><img src="photos/2014-away-stadium-10.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2014-away-stadium-11.jpg"><img src="photos/2014-away-stadium-11.jpg" alt="2014 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2014 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with navy trim</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>577927-105</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match home short">
+<div class="film">
+<a class="ph" href="photos/2016-home-match-1.jpg"><img src="photos/2016-home-match-1.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-2.jpg"><img src="photos/2016-home-match-2.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-3.jpg"><img src="photos/2016-home-match-3.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-4.jpg"><img src="photos/2016-home-match-4.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-5.jpg"><img src="photos/2016-home-match-5.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-6.jpg"><img src="photos/2016-home-match-6.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-7.jpg"><img src="photos/2016-home-match-7.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-8.jpg"><img src="photos/2016-home-match-8.jpg" alt="2016 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-match-9.jpg"><img src="photos/2016-home-match-9.jpg" alt="2016 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Blue with red trim (Euro 2016)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>724616-439</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>AeroSwift</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Too tight. All Match details checked: genuine. DRI-FIT print, authentic tag TWG506830</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2016-home-stadium-1.jpg"><img src="photos/2016-home-stadium-1.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-2.jpg"><img src="photos/2016-home-stadium-2.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-3.jpg"><img src="photos/2016-home-stadium-3.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-4.jpg"><img src="photos/2016-home-stadium-4.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-5.jpg"><img src="photos/2016-home-stadium-5.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-6.jpg"><img src="photos/2016-home-stadium-6.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-7.jpg"><img src="photos/2016-home-stadium-7.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2016-home-stadium-8.jpg"><img src="photos/2016-home-stadium-8.jpg" alt="2016 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Blue with red trim (Euro 2016)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>724615-439</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2013-away.jpg"><img src="photos/2013-away.jpg" alt="2013 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2013 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Pale blue, polo collar, tricolour cuffs</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2013-away-stadium-1.jpg"><img src="photos/2013-away-stadium-1.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-2.jpg"><img src="photos/2013-away-stadium-2.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-3.jpg"><img src="photos/2013-away-stadium-3.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-4.jpg"><img src="photos/2013-away-stadium-4.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-5.jpg"><img src="photos/2013-away-stadium-5.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-6.jpg"><img src="photos/2013-away-stadium-6.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-7.jpg"><img src="photos/2013-away-stadium-7.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-8.jpg"><img src="photos/2013-away-stadium-8.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-9.jpg"><img src="photos/2013-away-stadium-9.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-10.jpg"><img src="photos/2013-away-stadium-10.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-11.jpg"><img src="photos/2013-away-stadium-11.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-12.jpg"><img src="photos/2013-away-stadium-12.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2013-away-stadium-13.jpg"><img src="photos/2013-away-stadium-13.jpg" alt="2013 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2013 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Pale blue, polo collar, tricolour cuffs</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match away short">
+<div class="film">
+<a class="ph" href="photos/2020-away-match-1.jpg"><img src="photos/2020-away-match-1.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-2.jpg"><img src="photos/2020-away-match-2.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-3.jpg"><img src="photos/2020-away-match-3.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-4.jpg"><img src="photos/2020-away-match-4.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-5.jpg"><img src="photos/2020-away-match-5.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-6.jpg"><img src="photos/2020-away-match-6.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-7.jpg"><img src="photos/2020-away-match-7.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-8.jpg"><img src="photos/2020-away-match-8.jpg" alt="2020 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-match-9.png"><img src="photos/2020-away-match-9.png" alt="2020 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2020 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with blue and red details</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>CD0599-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>VaporKnit</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (a bit tight) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>A bit tight, like the 2020 home in L. Tag SU20 (SU201001NAG)</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2020-away-stadium-1.jpg"><img src="photos/2020-away-stadium-1.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-stadium-2.jpg"><img src="photos/2020-away-stadium-2.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-stadium-3.jpg"><img src="photos/2020-away-stadium-3.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-stadium-4.jpg"><img src="photos/2020-away-stadium-4.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-stadium-5.jpg"><img src="photos/2020-away-stadium-5.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2020-away-stadium-6.jpg"><img src="photos/2020-away-stadium-6.jpg" alt="2020 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2020 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with blue and red details</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>CD0699-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Nike Breathe</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2018-away-match-1.jpg"><img src="photos/2018-away-match-1.jpg" alt="2018 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-match-2.jpg"><img src="photos/2018-away-match-2.jpg" alt="2018 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-match-3.jpg"><img src="photos/2018-away-match-3.jpg" alt="2018 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-match-4.jpg"><img src="photos/2018-away-match-4.jpg" alt="2018 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-match-5.jpg"><img src="photos/2018-away-match-5.jpg" alt="2018 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-match-6.jpg"><img src="photos/2018-away-match-6.jpg" alt="2018 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2018 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with a blue and red chest band</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>893873-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>VaporKnit</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2018-away-stadium-1.jpg"><img src="photos/2018-away-stadium-1.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-stadium-2.jpg"><img src="photos/2018-away-stadium-2.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-stadium-3.jpg"><img src="photos/2018-away-stadium-3.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-stadium-4.jpg"><img src="photos/2018-away-stadium-4.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-stadium-5.jpg"><img src="photos/2018-away-stadium-5.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2018-away-stadium-6.jpg"><img src="photos/2018-away-stadium-6.jpg" alt="2018 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2018 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with a blue and red chest band</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>893871-100</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match away short">
+<div class="film">
+<a class="ph" href="photos/2016-away2.jpg"><img src="photos/2016-away2.jpg" alt="2016 Away 2 Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Away 2</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with near-white sleeves, the version worn against Switzerland at Euro 2016</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>823052-101</b><small class="user">Code from you</small></div>
+<div class="fld"><span class="lb">Technology</span><span>AeroSwift</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>XL</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Fits just well, same as the long sleeve. Tag SP17, UPC 091204658531</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match home short">
+<div class="film">
+<a class="ph" href="photos/2024-home-match-1.jpg"><img src="photos/2024-home-match-1.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-2.jpg"><img src="photos/2024-home-match-2.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-3.jpg"><img src="photos/2024-home-match-3.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-4.jpg"><img src="photos/2024-home-match-4.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-5.jpg"><img src="photos/2024-home-match-5.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-6.jpg"><img src="photos/2024-home-match-6.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-7.jpg"><img src="photos/2024-home-match-7.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-8.jpg"><img src="photos/2024-home-match-8.jpg" alt="2024 Home Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-match-9.jpg"><img src="photos/2024-home-match-9.jpg" alt="2024 Home Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2024 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Bright blue, oversized crest (Euro 2024)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>FJ1254-452</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium home short">
+<div class="film">
+<a class="ph" href="photos/2024-home-stadium-1.jpg"><img src="photos/2024-home-stadium-1.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-2.jpg"><img src="photos/2024-home-stadium-2.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-3.jpg"><img src="photos/2024-home-stadium-3.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-4.jpg"><img src="photos/2024-home-stadium-4.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-5.jpg"><img src="photos/2024-home-stadium-5.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-6.jpg"><img src="photos/2024-home-stadium-6.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-7.jpg"><img src="photos/2024-home-stadium-7.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-home-stadium-8.jpg"><img src="photos/2024-home-stadium-8.jpg" alt="2024 Home Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2024 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">Bright blue, oversized crest (Euro 2024)</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>FJ1259-452</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2015-away.jpg"><img src="photos/2015-away.jpg" alt="2015 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-match-2.webp"><img src="photos/2015-away-match-2.webp" alt="2015 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2015 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White, red side strips, navy collar</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>640849-105</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT, laser-cut vents</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Too tight</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2015-away-stadium-1.jpg"><img src="photos/2015-away-stadium-1.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-2.jpg"><img src="photos/2015-away-stadium-2.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-3.jpg"><img src="photos/2015-away-stadium-3.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-4.jpg"><img src="photos/2015-away-stadium-4.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-5.jpg"><img src="photos/2015-away-stadium-5.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-6.jpg"><img src="photos/2015-away-stadium-6.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-7.jpg"><img src="photos/2015-away-stadium-7.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-8.jpg"><img src="photos/2015-away-stadium-8.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2015-away-stadium-9.jpg"><img src="photos/2015-away-stadium-9.jpg" alt="2015 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2015 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White, red side strips, navy collar</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>640851-105</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card missing match away short">
+<div class="film">
+<a class="ph" href="photos/2022-away-match-1.jpg"><img src="photos/2022-away-match-1.jpg" alt="2022 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-match-2.jpg"><img src="photos/2022-away-match-2.jpg" alt="2022 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-match-3.jpg"><img src="photos/2022-away-match-3.jpg" alt="2022 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-match-4.jpg"><img src="photos/2022-away-match-4.jpg" alt="2022 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-match-5.jpg"><img src="photos/2022-away-match-5.jpg" alt="2022 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-match-6.jpg"><img src="photos/2022-away-match-6.jpg" alt="2022 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2022 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with tonal print</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>DN0624-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2022-away-stadium-1.jpg"><img src="photos/2022-away-stadium-1.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-stadium-2.jpg"><img src="photos/2022-away-stadium-2.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-stadium-3.jpg"><img src="photos/2022-away-stadium-3.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-stadium-4.jpg"><img src="photos/2022-away-stadium-4.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-stadium-5.jpg"><img src="photos/2022-away-stadium-5.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2022-away-stadium-6.jpg"><img src="photos/2022-away-stadium-6.jpg" alt="2022 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2022 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with tonal print</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>DN0688-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<section>
+<article class="card owned match away short">
+<div class="film">
+<a class="ph" href="photos/2024-away-match-1.jpg"><img src="photos/2024-away-match-1.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-2.jpg"><img src="photos/2024-away-match-2.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-3.jpg"><img src="photos/2024-away-match-3.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-4.jpg"><img src="photos/2024-away-match-4.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-5.jpg"><img src="photos/2024-away-match-5.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-6.jpg"><img src="photos/2024-away-match-6.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-7.jpg"><img src="photos/2024-away-match-7.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-8.jpg"><img src="photos/2024-away-match-8.jpg" alt="2024 Away Match" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-match-9.jpg"><img src="photos/2024-away-match-9.jpg" alt="2024 Away Match" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2024 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with blue and red pinstripes</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>FJ4260-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>L</b></div>
+<div class="fld note"><span class="lb">Note</span><span>Perfect fit</span></div>
+</div>
+</article>
+<article class="card missing stadium away short">
+<div class="film">
+<a class="ph" href="photos/2024-away-stadium-1.jpg"><img src="photos/2024-away-stadium-1.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-2.jpg"><img src="photos/2024-away-stadium-2.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-3.jpg"><img src="photos/2024-away-stadium-3.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-4.jpg"><img src="photos/2024-away-stadium-4.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-5.jpg"><img src="photos/2024-away-stadium-5.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-6.jpg"><img src="photos/2024-away-stadium-6.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-7.jpg"><img src="photos/2024-away-stadium-7.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+<a class="ph" href="photos/2024-away-stadium-8.jpg"><img src="photos/2024-away-stadium-8.jpg" alt="2024 Away Stadium" loading="lazy"></a>
+</div>
+<div class="data">
+<div class="who">
+<div class="top"><h2>2024 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+<p class="design">White with blue and red pinstripes</p>
+</div>
+<div class="fld"><span class="lb">Code</span><b>FJ4273-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+<div class="fld note"><span class="lb">Note</span><span>–</span></div>
+</div>
+</article>
+</section>
+
+<p class="count"> jerseys</p>
+<p class="design">Kit photos from Unisport, Pro:Direct, Classic11 and Football Kit Archive.</p>
+</main>
+</div>
+</body>
+</html>
