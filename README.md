@@ -16,8 +16,8 @@ On github.com, open `index.html`, click the pencil, make the change, then "Commi
 - **Rank**: it is the order of the `<section>` blocks. Move a whole block up or down and the
   numbers follow. Match and Stadium versions of a jersey sit in one block and share its rank.
 - **Size, code…**: edit the text directly.
-- **Description**: one short optional line, only what the photos don't show, such as the
-  tournament, then how it fits in `<b>bold</b>`.
+- **Description**: one short optional line, only what the photos and the year don't show,
+  then how it fits in `<b>bold</b>`.
   Details such as tag numbers go below it as a comment, `<!-- like this -->`: kept in the file,
   not shown on the page (but still public on GitHub).
 - **Photos**: upload the file to `photos/`, copy an existing photo line in `index.html` and
