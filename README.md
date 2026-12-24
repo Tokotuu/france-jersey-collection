@@ -15,7 +15,10 @@ On github.com, open `index.html`, click the pencil, make the change, then "Commi
   The card colour follows.
 - **Rank**: it is the order of the `<section>` blocks. Move a whole block up or down and the
   numbers follow. Match and Stadium versions of a jersey sit in one block and share its rank.
-- **Size, note, code…**: edit the text directly.
+- **Size, code…**: edit the text directly.
+- **Description**: one short line, the look, the tournament, then how it fits in `<b>bold</b>`.
+  Details such as tag numbers go below it as a comment, `<!-- like this -->`: kept in the file,
+  not shown on the page (but still public on GitHub).
 - **Photos**: upload the file to `photos/`, copy an existing photo line in `index.html` and
   change the file name in both places. JPG, PNG or WebP all work. Capitals matter in file names.
 - **New jersey**: copy a whole `<section>`, paste it at its rank and edit it, including the year in
