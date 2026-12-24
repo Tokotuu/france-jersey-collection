@@ -22,6 +22,8 @@ On github.com, open `index.html`, click the pencil, make the change, then "Commi
   `card` are: status, `match` or `stadium`, `home`, `away` or `special`, `short` or `long`
   (sleeve). The filters use them.
 
+To edit on the Mac instead: `git pull` first, edit, then commit and `git push`.
+
 Every change is kept in the GitHub history, so an earlier version can be restored.
 
 ## Files
@@ -29,5 +31,6 @@ Every change is kept in the GitHub history, so an earlier version can be restore
 ```
 index.html    the website and the data
 photos/       jersey photos
+icon.png      browser tab and phone home-screen icon
 README.md     this file
 ```
