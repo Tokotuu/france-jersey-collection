@@ -12,13 +12,14 @@ Every change saved to GitHub is on the website a minute or so later.
 On github.com, open `index.html`, click the pencil, make the change, then "Commit changes".
 
 - **Status**: change the word after `card` to `owned`, `missing`, `wanted` or `returning`.
-  The label and colour follow.
+  The card colour follows.
 - **Rank**: it is the order of the `<section>` blocks. Move a whole block up or down and the
   numbers follow. Match and Stadium versions of a jersey sit in one block and share its rank.
 - **Size, note, code…**: edit the text directly.
 - **Photos**: upload the file to `photos/`, copy an existing photo line in `index.html` and
   change the file name in both places. JPG, PNG or WebP all work. Capitals matter in file names.
-- **New jersey**: copy a whole `<section>`, paste it at its rank and edit it. The words after
+- **New jersey**: copy a whole `<section>`, paste it at its rank and edit it, including the year in
+  `--year` (used for sorting). The words after
   `card` are: status, `match` or `stadium`, `home`, `away` or `special`, `short` or `long`
   (sleeve). The filters use them.
 
