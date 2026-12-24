@@ -21,7 +21,7 @@ On github.com, open `index.html`, click the pencil, make the change, then "Commi
   Details such as tag numbers go below it as a comment, `<!-- like this -->`: kept in the file,
   not shown on the page (but still public on GitHub).
 - **Photos**: upload the file to `photos/`, copy an existing photo line in `index.html` and
-  change the file name in both places. JPG, PNG or WebP all work. Capitals matter in file names.
+  change the file name in it. JPG, PNG or WebP all work. Capitals matter in file names.
 - **New jersey**: copy a whole `<section>`, paste it at its rank and edit it, including the year in
   `--year` (used for sorting). The words after
   `card` are: status, `match` or `stadium`, `home`, `away` or `special`. The filters use them.
