@@ -1,6 +1,6 @@
 # France jersey collection
 
-My France (FFF) jersey collection: what I own, what I want, sizes, notes and my ranking.
+My France (FFF) jersey collection: what I own, what is missing, sizes, notes and my ranking.
 
 **Website: https://tokotuu.github.io/france-jersey-collection/**
 
@@ -11,7 +11,7 @@ Every change saved to GitHub is on the website a minute or so later.
 
 On github.com, open `index.html`, click the pencil, make the change, then "Commit changes".
 
-- **Status**: change the word after `card` to `owned`, `missing`, `wanted` or `returning`.
+- **Status**: change the word after `card` to `owned` or `missing`.
   The card colour follows.
 - **Rank**: it is the order of the `<section>` blocks. Move a whole block up or down and the
   numbers follow. Match and Stadium versions of a jersey sit in one block and share its rank.
@@ -24,8 +24,7 @@ On github.com, open `index.html`, click the pencil, make the change, then "Commi
   change the file name in both places. JPG, PNG or WebP all work. Capitals matter in file names.
 - **New jersey**: copy a whole `<section>`, paste it at its rank and edit it, including the year in
   `--year` (used for sorting). The words after
-  `card` are: status, `match` or `stadium`, `home`, `away` or `special`, `short` or `long`
-  (sleeve). The filters use them.
+  `card` are: status, `match` or `stadium`, `home`, `away` or `special`. The filters use them.
 
 To edit on the Mac instead: `git pull` first, edit, then commit and `git push`.
 

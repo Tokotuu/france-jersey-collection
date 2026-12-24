@@ -2,7 +2,7 @@
 <!--
 HOW TO UPDATE THIS PAGE (edit in any text editor, save, reload the browser)
 
-Status:   change the word after "card" to owned, missing, wanted or returning.
+Status:   change the word after "card" to owned or missing.
           The card colour follows by itself.
 Rank:     it is the order of the <section> blocks. Move a whole block, from
           <section> to </section>, up or down: the numbers follow by themselves.
@@ -18,8 +18,7 @@ Photos:   put the file in photos/ and copy an <a ...><img ...></a> line with its
           (ss short sleeve, ls long sleeve).
 New one:  copy a whole <section>, paste it at its rank, change its content.
           Set its year in --year too (used for sorting).
-          Card words: status, then match or stadium, then home, away or special,
-          then short or long (sleeve).
+          Card words: status, then match or stadium, then home, away or special.
 -->
 <html lang="en">
 <head>
@@ -34,12 +33,12 @@ New one:  copy a whole <section>, paste it at its rank, change its content.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#141d31);--ink:light-dark(#10223a,#e8edf7);--mute:light-dark(#5a6780,#9aa6bd);--line:light-dark(#dfe4ee,#26324a);--blue:#1d3f9a;--red:#e4002b;--want:#e08a00;--ret:#8a5cf6}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#141d31);--ink:light-dark(#10223a,#e8edf7);--mute:light-dark(#5a6780,#9aa6bd);--line:light-dark(#dfe4ee,#26324a);--red:#e4002b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-inline:max(4vw,16px)}
 .wrap{max-width:1400px;margin:0 auto}
-:focus-visible,.chip:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 
 /* page title, for screen readers only */
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
@@ -47,11 +46,6 @@ h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:ins
 /* filter bar */
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row+.row{margin-top:8px}
-.lab{font-size:14px;color:var(--mute);margin-right:2px}
-.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}
 .tools select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
 
 /* the number of jerseys shown, and the ranks, are counted by the browser */
@@ -90,12 +84,8 @@ section{counter-increment:rank}
 
 /* status: shown by the card colour; the word is kept for screen readers */
 .fld:has(.status){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.status::before{content:"Not owned"}
+.status::before{content:"Missing"}
 .owned .status::before{content:"Owned"}
-.wanted .status::before{content:"Wanted"}
-.returning .status::before{content:"Returning"}
-.wanted{--edge:var(--want)}
-.returning{--edge:var(--ret)}
 .owned{--edge:light-dark(#12b85c,#22e07a);border:4px solid var(--edge)}
 .owned .data{background:light-dark(#d3f5e0,#0f3d25);border-top-color:transparent}
 
@@ -110,15 +100,11 @@ body:has([value=owned-first]:checked):has([value=stadium]:checked) section:not(:
 /* filters */
 body:has([value=owned]:checked) .card:not(.owned){display:none}
 body:has([value=missing]:checked) .card:not(.missing){display:none}
-body:has([value=wanted]:checked) .card:not(.wanted){display:none}
-body:has([value=returning]:checked) .card:not(.returning){display:none}
 body:has([value=match]:checked) .card:not(.match){display:none}
 body:has([value=stadium]:checked) .card:not(.stadium){display:none}
 body:has([value=home]:checked) .card:not(.home){display:none}
 body:has([value=away]:checked) .card:not(.away){display:none}
 body:has([value=special]:checked) .card:not(.special){display:none}
-body:has([value=short]:checked) .card:not(.short){display:none}
-body:has([value=long]:checked) .card:not(.long){display:none}
 </style>
 </head>
 <body>
@@ -127,17 +113,9 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="tools band">
 <div class="wrap">
 <div class="row">
-<span class="lab">Show</span>
-<label class="chip"><input type="radio" name="status" value="all" autocomplete="off" checked>All</label>
-<label class="chip"><input type="radio" name="status" value="owned" autocomplete="off">Owned</label>
-<label class="chip"><input type="radio" name="status" value="missing" autocomplete="off">Missing</label>
-<label class="chip"><input type="radio" name="status" value="wanted" autocomplete="off">Wanted</label>
-<label class="chip"><input type="radio" name="status" value="returning" autocomplete="off">Returning</label>
-</div>
-<div class="row">
-<select aria-label="Version" autocomplete="off"><option value="all">Match and Stadium</option><option value="match" selected>Match</option><option value="stadium">Stadium</option></select>
+<select aria-label="Status" autocomplete="off"><option value="all" selected>All jerseys</option><option value="owned">Owned</option><option value="missing">Missing</option></select>
+<select aria-label="Version" autocomplete="off"><option value="all">All versions</option><option value="match" selected>Match</option><option value="stadium">Stadium</option></select>
 <select aria-label="Kit" autocomplete="off"><option value="all" selected>All kits</option><option value="home">Home</option><option value="away">Away</option><option value="special">Special</option></select>
-<select aria-label="Sleeve" autocomplete="off"><option value="all" selected>Any sleeve</option><option value="short">Short sleeve</option><option value="long">Long sleeve</option></select>
 <select aria-label="Sort" autocomplete="off"><option value="rank" selected>By rank</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="owned-first">Owned first</option></select>
 </div>
 </div>
@@ -147,7 +125,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <main class="wrap">
 
 <section style="--year:2016">
-<article class="card owned match away long">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2016-away-match-ls-1.jpg"><img src="photos/2016-away-match-ls-1.jpg" alt="2016 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2016-away-match-ls-2.jpg"><img src="photos/2016-away-match-ls-2.jpg" alt="2016 Away Match" loading="lazy"></a>
@@ -170,7 +148,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2016">
-<article class="card owned match away short">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2016-away-match-ss-1.jpg"><img src="photos/2016-away-match-ss-1.jpg" alt="2016 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2016-away-match-ss-2.webp"><img src="photos/2016-away-match-ss-2.webp" alt="2016 Away Match" loading="lazy"></a>
@@ -196,7 +174,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>XL</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2016-away-stadium-ss-1.jpg"><img src="photos/2016-away-stadium-ss-1.jpg" alt="2016 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2016-away-stadium-ss-2.jpg"><img src="photos/2016-away-stadium-ss-2.jpg" alt="2016 Away Stadium" loading="lazy"></a>
@@ -222,7 +200,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2019">
-<article class="card missing match special long">
+<article class="card missing match special">
 <div class="film">
 <a class="ph" href="photos/2019-special-match-ls-1.jpg"><img src="photos/2019-special-match-ls-1.jpg" alt="2019 Centenary Match" loading="lazy"></a>
 <a class="ph" href="photos/2019-special-match-ls-2.jpg"><img src="photos/2019-special-match-ls-2.jpg" alt="2019 Centenary Match" loading="lazy"></a>
@@ -243,7 +221,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium special long">
+<article class="card missing stadium special">
 <div class="film">
 <a class="ph" href="photos/2019-special-stadium-ls-1.jpg"><img src="photos/2019-special-stadium-ls-1.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2019-special-stadium-ls-2.jpg"><img src="photos/2019-special-stadium-ls-2.jpg" alt="2019 Centenary Stadium" loading="lazy"></a>
@@ -267,7 +245,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2014">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2014-home-ss-1.jpg"><img src="photos/2014-home-ss-1.jpg" alt="2014 Home Match" loading="lazy"></a>
 </div>
@@ -282,7 +260,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2014-home-ss-1.jpg"><img src="photos/2014-home-ss-1.jpg" alt="2014 Home Stadium" loading="lazy"></a>
 </div>
@@ -300,7 +278,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2026">
-<article class="card owned match home short">
+<article class="card owned match home">
 <div class="film">
 <a class="ph" href="photos/2026-home-match-ss-1.jpg"><img src="photos/2026-home-match-ss-1.jpg" alt="2026 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2026-home-match-ss-2.jpg"><img src="photos/2026-home-match-ss-2.jpg" alt="2026 Home Match" loading="lazy"></a>
@@ -324,7 +302,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2026-home-stadium-ss-1.jpg"><img src="photos/2026-home-stadium-ss-1.jpg" alt="2026 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2026-home-stadium-ss-2.jpg"><img src="photos/2026-home-stadium-ss-2.jpg" alt="2026 Home Stadium" loading="lazy"></a>
@@ -348,7 +326,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2022">
-<article class="card owned match home short">
+<article class="card owned match home">
 <div class="film">
 <a class="ph" href="photos/2022-home-match-ss-1.jpg"><img src="photos/2022-home-match-ss-1.jpg" alt="2022 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2022-home-match-ss-2.jpg"><img src="photos/2022-home-match-ss-2.jpg" alt="2022 Home Match" loading="lazy"></a>
@@ -374,7 +352,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2022-home-stadium-ss-1.jpg"><img src="photos/2022-home-stadium-ss-1.jpg" alt="2022 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2022-home-stadium-ss-2.jpg"><img src="photos/2022-home-stadium-ss-2.jpg" alt="2022 Home Stadium" loading="lazy"></a>
@@ -400,7 +378,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2026">
-<article class="card owned match away short">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2026-away-match-ss-1.jpg"><img src="photos/2026-away-match-ss-1.jpg" alt="2026 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2026-away-match-ss-2.jpg"><img src="photos/2026-away-match-ss-2.jpg" alt="2026 Away Match" loading="lazy"></a>
@@ -424,7 +402,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2026-away-stadium-ss-1.jpg"><img src="photos/2026-away-stadium-ss-1.jpg" alt="2026 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2026-away-stadium-ss-2.jpg"><img src="photos/2026-away-stadium-ss-2.jpg" alt="2026 Away Stadium" loading="lazy"></a>
@@ -448,7 +426,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2011">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2011-home-match-ss-1.png"><img src="photos/2011-home-match-ss-1.png" alt="2011 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2011-home-match-ss-2.png"><img src="photos/2011-home-match-ss-2.png" alt="2011 Home Match" loading="lazy"></a>
@@ -473,7 +451,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2011-home-stadium-ss-1.jpg"><img src="photos/2011-home-stadium-ss-1.jpg" alt="2011 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2011-home-stadium-ss-2.jpg"><img src="photos/2011-home-stadium-ss-2.jpg" alt="2011 Home Stadium" loading="lazy"></a>
@@ -500,7 +478,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2010">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2010-home-ss-1.jpg"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Match" loading="lazy"></a>
 </div>
@@ -516,7 +494,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2010-home-ss-1.jpg"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Stadium" loading="lazy"></a>
 </div>
@@ -534,7 +512,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2012">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2012-home-ss-1.png"><img src="photos/2012-home-ss-1.png" alt="2012 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2012-home-match-ss-1.jpg"><img src="photos/2012-home-match-ss-1.jpg" alt="2012 Home Match" loading="lazy"></a>
@@ -556,7 +534,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2012-home-ss-1.png"><img src="photos/2012-home-ss-1.png" alt="2012 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2012-home-stadium-ss-1.jpg"><img src="photos/2012-home-stadium-ss-1.jpg" alt="2012 Home Stadium" loading="lazy"></a>
@@ -585,7 +563,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2012">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2012-away-match-ss-1.png"><img src="photos/2012-away-match-ss-1.png" alt="2012 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2012-away-match-ss-2.png"><img src="photos/2012-away-match-ss-2.png" alt="2012 Away Match" loading="lazy"></a>
@@ -611,7 +589,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2012-away-stadium-ss-1.jpg"><img src="photos/2012-away-stadium-ss-1.jpg" alt="2012 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2012-away-stadium-ss-2.jpg"><img src="photos/2012-away-stadium-ss-2.jpg" alt="2012 Away Stadium" loading="lazy"></a>
@@ -639,7 +617,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2010">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2010-away-ss-1.jpg"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Match" loading="lazy"></a>
 </div>
@@ -654,7 +632,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card owned stadium away short">
+<article class="card owned stadium away">
 <div class="film">
 <a class="ph" href="photos/2010-away-ss-1.jpg"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Stadium" loading="lazy"></a>
 </div>
@@ -674,7 +652,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2011">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2011-away-ss-1.jpg"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Match" loading="lazy"></a>
 </div>
@@ -690,7 +668,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2011-away-ss-1.jpg"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Stadium" loading="lazy"></a>
 </div>
@@ -709,7 +687,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2020">
-<article class="card owned match home short">
+<article class="card owned match home">
 <div class="film">
 <a class="ph" href="photos/2020-home-match-ss-1.jpg"><img src="photos/2020-home-match-ss-1.jpg" alt="2020 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2020-home-match-ss-2.jpg"><img src="photos/2020-home-match-ss-2.jpg" alt="2020 Home Match" loading="lazy"></a>
@@ -734,7 +712,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2020-home-stadium-ss-1.jpg"><img src="photos/2020-home-stadium-ss-1.jpg" alt="2020 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2020-home-stadium-ss-2.jpg"><img src="photos/2020-home-stadium-ss-2.jpg" alt="2020 Home Stadium" loading="lazy"></a>
@@ -758,7 +736,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2018">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2018-home-match-ss-1.jpg"><img src="photos/2018-home-match-ss-1.jpg" alt="2018 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2018-home-match-ss-2.jpg"><img src="photos/2018-home-match-ss-2.jpg" alt="2018 Home Match" loading="lazy"></a>
@@ -780,7 +758,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2014">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2014-away-match-ss-1.jpg"><img src="photos/2014-away-match-ss-1.jpg" alt="2014 Away Match" loading="lazy"></a>
 </div>
@@ -795,7 +773,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2014-away-stadium-ss-1.jpg"><img src="photos/2014-away-stadium-ss-1.jpg" alt="2014 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2014-away-stadium-ss-2.jpg"><img src="photos/2014-away-stadium-ss-2.jpg" alt="2014 Away Stadium" loading="lazy"></a>
@@ -823,7 +801,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2016">
-<article class="card owned match home short">
+<article class="card owned match home">
 <div class="film">
 <a class="ph" href="photos/2016-home-match-ss-1.jpg"><img src="photos/2016-home-match-ss-1.jpg" alt="2016 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2016-home-match-ss-2.jpg"><img src="photos/2016-home-match-ss-2.jpg" alt="2016 Home Match" loading="lazy"></a>
@@ -848,7 +826,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2016-home-stadium-ss-1.jpg"><img src="photos/2016-home-stadium-ss-1.jpg" alt="2016 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2016-home-stadium-ss-2.jpg"><img src="photos/2016-home-stadium-ss-2.jpg" alt="2016 Home Stadium" loading="lazy"></a>
@@ -873,7 +851,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2013">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2013-away-match-ss-1.jpg"><img src="photos/2013-away-match-ss-1.jpg" alt="2013 Away Match" loading="lazy"></a>
 </div>
@@ -888,7 +866,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2013-away-stadium-ss-1.jpg"><img src="photos/2013-away-stadium-ss-1.jpg" alt="2013 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2013-away-stadium-ss-2.jpg"><img src="photos/2013-away-stadium-ss-2.jpg" alt="2013 Away Stadium" loading="lazy"></a>
@@ -918,7 +896,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2020">
-<article class="card owned match away short">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2020-away-match-ss-1.jpg"><img src="photos/2020-away-match-ss-1.jpg" alt="2020 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2020-away-match-ss-2.jpg"><img src="photos/2020-away-match-ss-2.jpg" alt="2020 Away Match" loading="lazy"></a>
@@ -943,7 +921,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2020-away-stadium-ss-1.jpg"><img src="photos/2020-away-stadium-ss-1.jpg" alt="2020 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2020-away-stadium-ss-2.jpg"><img src="photos/2020-away-stadium-ss-2.jpg" alt="2020 Away Stadium" loading="lazy"></a>
@@ -966,7 +944,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2018">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2018-away-match-ss-1.jpg"><img src="photos/2018-away-match-ss-1.jpg" alt="2018 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2018-away-match-ss-2.jpg"><img src="photos/2018-away-match-ss-2.jpg" alt="2018 Away Match" loading="lazy"></a>
@@ -986,7 +964,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2018-away-stadium-ss-1.jpg"><img src="photos/2018-away-stadium-ss-1.jpg" alt="2018 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2018-away-stadium-ss-2.jpg"><img src="photos/2018-away-stadium-ss-2.jpg" alt="2018 Away Stadium" loading="lazy"></a>
@@ -1009,7 +987,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2016">
-<article class="card owned match away short">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2016-away2-match-ss-1.jpg"><img src="photos/2016-away2-match-ss-1.jpg" alt="2016 Away 2 Match" loading="lazy"></a>
 </div>
@@ -1029,7 +1007,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2024">
-<article class="card missing match home short">
+<article class="card missing match home">
 <div class="film">
 <a class="ph" href="photos/2024-home-match-ss-1.jpg"><img src="photos/2024-home-match-ss-1.jpg" alt="2024 Home Match" loading="lazy"></a>
 <a class="ph" href="photos/2024-home-match-ss-2.jpg"><img src="photos/2024-home-match-ss-2.jpg" alt="2024 Home Match" loading="lazy"></a>
@@ -1052,7 +1030,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium home short">
+<article class="card missing stadium home">
 <div class="film">
 <a class="ph" href="photos/2024-home-stadium-ss-1.jpg"><img src="photos/2024-home-stadium-ss-1.jpg" alt="2024 Home Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2024-home-stadium-ss-2.jpg"><img src="photos/2024-home-stadium-ss-2.jpg" alt="2024 Home Stadium" loading="lazy"></a>
@@ -1077,7 +1055,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2015">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2015-away-match-ss-1.jpg"><img src="photos/2015-away-match-ss-1.jpg" alt="2015 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2015-away-match-ss-2.webp"><img src="photos/2015-away-match-ss-2.webp" alt="2015 Away Match" loading="lazy"></a>
@@ -1094,7 +1072,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2015-away-stadium-ss-1.jpg"><img src="photos/2015-away-stadium-ss-1.jpg" alt="2015 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2015-away-stadium-ss-2.jpg"><img src="photos/2015-away-stadium-ss-2.jpg" alt="2015 Away Stadium" loading="lazy"></a>
@@ -1120,7 +1098,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2022">
-<article class="card missing match away short">
+<article class="card missing match away">
 <div class="film">
 <a class="ph" href="photos/2022-away-match-ss-1.jpg"><img src="photos/2022-away-match-ss-1.jpg" alt="2022 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2022-away-match-ss-2.jpg"><img src="photos/2022-away-match-ss-2.jpg" alt="2022 Away Match" loading="lazy"></a>
@@ -1140,7 +1118,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2022-away-stadium-ss-1.jpg"><img src="photos/2022-away-stadium-ss-1.jpg" alt="2022 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2022-away-stadium-ss-2.jpg"><img src="photos/2022-away-stadium-ss-2.jpg" alt="2022 Away Stadium" loading="lazy"></a>
@@ -1163,7 +1141,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 </section>
 
 <section style="--year:2024">
-<article class="card owned match away short">
+<article class="card owned match away">
 <div class="film">
 <a class="ph" href="photos/2024-away-match-ss-1.jpg"><img src="photos/2024-away-match-ss-1.jpg" alt="2024 Away Match" loading="lazy"></a>
 <a class="ph" href="photos/2024-away-match-ss-2.jpg"><img src="photos/2024-away-match-ss-2.jpg" alt="2024 Away Match" loading="lazy"></a>
@@ -1187,7 +1165,7 @@ body:has([value=long]:checked) .card:not(.long){display:none}
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
 </article>
-<article class="card missing stadium away short">
+<article class="card missing stadium away">
 <div class="film">
 <a class="ph" href="photos/2024-away-stadium-ss-1.jpg"><img src="photos/2024-away-stadium-ss-1.jpg" alt="2024 Away Stadium" loading="lazy"></a>
 <a class="ph" href="photos/2024-away-stadium-ss-2.jpg"><img src="photos/2024-away-stadium-ss-2.jpg" alt="2024 Away Stadium" loading="lazy"></a>
