@@ -56,13 +56,13 @@ section{counter-increment:rank}
 .count{order:-9999;color:var(--mute);font-size:14px;margin:0 0 12px}
 .count::before{content:counter(shown)}
 
-/* one jersey: a row of photos, then a row of data */
+/* one jersey: a row of data, then a row of photos */
 .card{--edge:var(--line);position:relative;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--edge);border-radius:14px;overflow:hidden}
 .film{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b9c2d6 #fff;background:#fff}
 .ph{flex:none;min-width:120px;padding:0;border:0;background:none;cursor:zoom-in}
 .ph:focus-visible{outline-offset:-3px}
 .ph img{display:block;height:240px;width:auto;margin:0 auto}
-.data{display:grid;grid-template-columns:minmax(230px,3fr) minmax(110px,1fr) minmax(130px,1.2fr) minmax(92px,1fr) 64px;gap:12px 16px;align-items:start;padding:14px 16px;border-top:1px solid var(--line)}
+.data{display:grid;grid-template-columns:minmax(230px,3fr) minmax(110px,1fr) minmax(130px,1.2fr) minmax(92px,1fr) 64px;gap:12px 16px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--line)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .top h2{font:800 20px/1.2 Outfit,Inter,sans-serif;margin:0}
 .rank{font-weight:600;font-size:13px;color:#8a6200;background:#fff6dc;border-radius:12px;padding:2px 9px}
@@ -96,7 +96,7 @@ html:has(.full[open]){overflow:hidden}
 .status::before{content:"Missing"}
 .owned .status::before{content:"Owned"}
 .owned{--edge:light-dark(#12b85c,#22e07a);border:4px solid var(--edge)}
-.owned .data{background:light-dark(#d3f5e0,#0f3d25);border-top-color:transparent}
+.owned .data{background:light-dark(#d3f5e0,#0f3d25);border-bottom-color:transparent}
 
 /* sorting: by rank is the order of the file */
 .end{order:9999}
@@ -135,12 +135,6 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 
 <section style="--year:2016">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2016-away-match-ls-1.png" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ls-2.png" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ls-3.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ls-4.jpg" alt="2016 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Long sleeve</span></div>
@@ -153,23 +147,17 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>XL</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2016-away-match-ls-1.png" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ls-2.png" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ls-3.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ls-4.jpg" alt="2016 Away Match" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2016">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2016-away-match-ss-1.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-2.webp" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-3.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-4.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-5.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-6.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-7.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-8.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-9.jpg" alt="2016 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-away-match-ss-10.jpg" alt="2016 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -182,8 +170,31 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>XL</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2016-away-match-ss-1.png" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-2.png" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-3.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-4.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-5.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-6.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-7.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-8.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-9.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-10.jpg" alt="2016 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-away-match-ss-11.jpg" alt="2016 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>724614-100</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2016-away-stadium-ss-1.jpg" alt="2016 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2016-away-stadium-ss-2.jpg" alt="2016 Away Stadium" loading="lazy"></button>
@@ -195,29 +206,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2016-away-stadium-ss-8.jpg" alt="2016 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2016-away-stadium-ss-9.jpg" alt="2016 Away Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2016 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>724614-100</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2019">
 <article class="card missing match special">
-<div class="film">
-<button class="ph"><img src="photos/2019-special-match-ls-1.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-match-ls-2.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-match-ls-3.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-match-ls-4.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-match-ls-5.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-match-ls-6.jpg" alt="2019 Centenary Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2019 Centenary</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Long sleeve</span></div>
@@ -229,16 +222,16 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2019-special-match-ls-1.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-match-ls-2.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-match-ls-3.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-match-ls-4.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-match-ls-5.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-match-ls-6.jpg" alt="2019 Centenary Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium special">
-<div class="film">
-<button class="ph"><img src="photos/2019-special-stadium-ls-1.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-stadium-ls-2.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-stadium-ls-3.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-stadium-ls-4.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-stadium-ls-5.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2019-special-stadium-ls-6.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2019 Centenary</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Long sleeve</span></div>
@@ -250,14 +243,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2019-special-stadium-ls-1.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-stadium-ls-2.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-stadium-ls-3.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-stadium-ls-4.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-stadium-ls-5.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2019-special-stadium-ls-6.jpg" alt="2019 Centenary Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2014">
 <article class="card missing match home">
-<div class="film">
-<button class="ph"><img src="photos/2014-home-ss-1.jpg" alt="2014 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2014 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -268,11 +266,15 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2014-home-ss-1.png" alt="2014 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2014-home-ss-2.png" alt="2014 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2014-home-ss-3.jpg" alt="2014 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2014-home-ss-4.png" alt="2014 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2014-home-ss-5.jpg" alt="2014 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2014-home-ss-1.jpg" alt="2014 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2014 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -283,21 +285,14 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2014-home-ss-1.jpg" alt="2014 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2026">
 <article class="card owned match home">
-<div class="film">
-<button class="ph"><img src="photos/2026-home-match-ss-1.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-2.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-3.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-4.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-5.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-6.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-7.jpg" alt="2026 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-match-ss-8.jpg" alt="2026 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2026 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -310,17 +305,20 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2026-home-match-ss-1.png" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-2.jpeg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-3.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-4.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-5.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-6.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-7.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-8.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-9.jpg" alt="2026 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-match-ss-10.jpg" alt="2026 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2026-home-stadium-ss-1.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-2.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-3.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-4.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-5.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-6.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-home-stadium-ss-7.jpg" alt="2026 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2026 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -331,23 +329,20 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2026-home-stadium-ss-1.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-2.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-3.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-4.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-5.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-6.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-home-stadium-ss-7.jpg" alt="2026 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2022">
 <article class="card owned match home">
-<div class="film">
-<button class="ph"><img src="photos/2022-home-match-ss-1.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-2.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-3.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-4.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-5.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-6.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-7.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-8.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-9.jpg" alt="2022 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-home-match-ss-10.jpg" alt="2022 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2022 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -360,8 +355,30 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2022-home-match-ss-1.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-2.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-3.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-4.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-5.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-6.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-7.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-8.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-9.jpg" alt="2022 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-home-match-ss-10.jpg" alt="2022 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2022 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>DN0690-410</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2022-home-stadium-ss-1.jpg" alt="2022 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2022-home-stadium-ss-2.jpg" alt="2022 Home Stadium" loading="lazy"></button>
@@ -373,31 +390,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2022-home-stadium-ss-8.jpg" alt="2022 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2022-home-stadium-ss-9.jpg" alt="2022 Home Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2022 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>DN0690-410</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2026">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2026-away-match-ss-1.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-2.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-3.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-4.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-5.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-6.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-7.jpg" alt="2026 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-match-ss-8.jpg" alt="2026 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2026 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -410,17 +407,18 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2026-away-match-ss-1.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-2.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-3.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-4.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-5.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-6.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-7.jpg" alt="2026 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-match-ss-8.jpg" alt="2026 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2026-away-stadium-ss-1.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-2.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-3.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-4.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-5.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-6.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2026-away-stadium-ss-7.jpg" alt="2026 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2026 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -431,11 +429,30 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2026-away-stadium-ss-1.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-2.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-3.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-4.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-5.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-6.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2026-away-stadium-ss-7.jpg" alt="2026 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2011">
 <article class="card missing match home">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2011-home-match-ss-1.png" alt="2011 Home Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2011-home-match-ss-2.png" alt="2011 Home Match" loading="lazy"></button>
@@ -449,18 +466,18 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2011-home-match-ss-10.png" alt="2011 Home Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2011-home-match-ss-11.png" alt="2011 Home Match" loading="lazy"></button>
 </div>
+</article>
+<article class="card missing stadium home">
 <div class="data">
 <div class="who">
-<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
 </div>
-<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Code</span><b>406302-405</b><small class="verified">Code verified</small></div>
 <div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
-</article>
-<article class="card missing stadium home">
 <div class="film">
 <button class="ph"><img src="photos/2011-home-stadium-ss-1.jpg" alt="2011 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2011-home-stadium-ss-2.jpg" alt="2011 Home Stadium" loading="lazy"></button>
@@ -473,24 +490,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2011-home-stadium-ss-9.jpg" alt="2011 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2011-home-stadium-ss-10.jpg" alt="2011 Home Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2011 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>406302-405</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2010">
 <article class="card missing match home">
-<div class="film">
-<button class="ph"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2010 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -502,11 +506,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2010 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -517,20 +521,14 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2010-home-ss-1.jpg" alt="2010 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2012">
 <article class="card missing match home">
-<div class="film">
-<button class="ph"><img src="photos/2012-home-ss-1.png" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-1.jpg" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-2.jpg" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-3.jpg" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-4.jpg" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-5.jpg" alt="2012 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2012-home-match-ss-6.jpg" alt="2012 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2012 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -542,8 +540,27 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2012-home-ss-1.png" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-1.jpg" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-2.jpg" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-3.jpg" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-4.jpg" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-5.jpg" alt="2012 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2012-home-match-ss-6.jpg" alt="2012 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>449680-405</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2012-home-ss-1.png" alt="2012 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-home-stadium-ss-1.jpg" alt="2012 Home Stadium" loading="lazy"></button>
@@ -558,21 +575,21 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2012-home-stadium-ss-10.jpg" alt="2012 Home Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-home-stadium-ss-11.jpg" alt="2012 Home Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2012 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>449680-405</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2012">
 <article class="card missing match away">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>449682-105</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2012-away-match-ss-1.png" alt="2012 Away Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-away-match-ss-2.png" alt="2012 Away Match" loading="lazy"></button>
@@ -587,18 +604,18 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2012-away-match-ss-11.png" alt="2012 Away Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-away-match-ss-12.png" alt="2012 Away Match" loading="lazy"></button>
 </div>
+</article>
+<article class="card missing stadium away">
 <div class="data">
 <div class="who">
-<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
 </div>
-<div class="fld"><span class="lb">Code</span><b>449682-105</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
 <div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L (snug) or XL</b></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
-</article>
-<article class="card missing stadium away">
 <div class="film">
 <button class="ph"><img src="photos/2012-away-stadium-ss-1.jpg" alt="2012 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-away-stadium-ss-2.jpg" alt="2012 Away Stadium" loading="lazy"></button>
@@ -612,24 +629,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2012-away-stadium-ss-10.jpg" alt="2012 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2012-away-stadium-ss-11.jpg" alt="2012 Away Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2012 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2010">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2010 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -640,11 +644,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card owned stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2010 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -657,14 +661,14 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>XL</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2010-away-ss-1.jpg" alt="2010 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2011">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2011 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -676,11 +680,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2011 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -692,22 +696,14 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2011-away-ss-1.jpg" alt="2011 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2020">
 <article class="card owned match home">
-<div class="film">
-<button class="ph"><img src="photos/2020-home-match-ss-1.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-2.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-3.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-4.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-5.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-6.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-7.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-8.jpg" alt="2020 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-match-ss-9.webp" alt="2020 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2020 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -720,17 +716,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2020-home-match-ss-1.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-2.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-3.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-4.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-5.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-6.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-7.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-8.jpg" alt="2020 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-match-ss-9.webp" alt="2020 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2020-home-stadium-ss-1.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-2.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-3.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-4.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-5.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-6.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-home-stadium-ss-7.jpg" alt="2020 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2020 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -741,18 +739,20 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2020-home-stadium-ss-1.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-2.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-3.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-4.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-5.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-6.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-home-stadium-ss-7.jpg" alt="2020 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2018">
 <article class="card missing match home">
-<div class="film">
-<button class="ph"><img src="photos/2018-home-match-ss-1.jpg" alt="2018 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-home-match-ss-2.jpg" alt="2018 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-home-match-ss-3.jpg" alt="2018 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-home-match-ss-4.jpg" alt="2018 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-home-match-ss-5.jpg" alt="2018 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2018 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -763,14 +763,18 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2018-home-match-ss-1.jpg" alt="2018 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-home-match-ss-2.jpg" alt="2018 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-home-match-ss-3.jpg" alt="2018 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-home-match-ss-4.jpg" alt="2018 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-home-match-ss-5.jpg" alt="2018 Home Match" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2014">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2014-away-match-ss-1.jpg" alt="2014 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2014 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -781,8 +785,21 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2014-away-match-ss-1.jpg" alt="2014 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2014 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>577927-105</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2014-away-stadium-ss-1.jpg" alt="2014 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2014-away-stadium-ss-2.jpg" alt="2014 Away Stadium" loading="lazy"></button>
@@ -796,32 +813,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2014-away-stadium-ss-10.jpg" alt="2014 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2014-away-stadium-ss-11.jpg" alt="2014 Away Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2014 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>577927-105</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2016">
 <article class="card owned match home">
-<div class="film">
-<button class="ph"><img src="photos/2016-home-match-ss-1.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-2.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-3.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-4.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-5.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-6.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-7.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-8.jpg" alt="2016 Home Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-match-ss-9.jpg" alt="2016 Home Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2016 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -834,18 +830,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2016-home-match-ss-1.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-2.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-3.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-4.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-5.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-6.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-7.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-8.jpg" alt="2016 Home Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-match-ss-9.jpg" alt="2016 Home Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2016-home-stadium-ss-1.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-2.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-3.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-4.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-5.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-6.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-7.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2016-home-stadium-ss-8.jpg" alt="2016 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2016 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -856,14 +853,21 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2016-home-stadium-ss-1.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-2.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-3.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-4.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-5.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-6.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-7.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2016-home-stadium-ss-8.jpg" alt="2016 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2013">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2013-away-match-ss-1.jpg" alt="2013 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2013 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -874,8 +878,21 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2013-away-match-ss-1.jpg" alt="2013 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2013 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2013-away-stadium-ss-1.jpg" alt="2013 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2013-away-stadium-ss-2.jpg" alt="2013 Away Stadium" loading="lazy"></button>
@@ -891,32 +908,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2013-away-stadium-ss-12.jpg" alt="2013 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2013-away-stadium-ss-13.jpg" alt="2013 Away Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2013 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>–</b><small class="none">No code found</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2020">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2020-away-match-ss-1.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-2.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-3.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-4.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-5.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-6.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-7.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-8.jpg" alt="2020 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-match-ss-9.png" alt="2020 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2020 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -929,16 +925,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2020-away-match-ss-1.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-2.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-3.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-4.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-5.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-6.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-7.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-8.jpg" alt="2020 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-match-ss-9.png" alt="2020 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2020-away-stadium-ss-1.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-stadium-ss-2.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-stadium-ss-3.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-stadium-ss-4.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-stadium-ss-5.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2020-away-stadium-ss-6.jpg" alt="2020 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2020 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -949,19 +948,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2020-away-stadium-ss-1.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-stadium-ss-2.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-stadium-ss-3.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-stadium-ss-4.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-stadium-ss-5.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2020-away-stadium-ss-6.jpg" alt="2020 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2018">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2018-away-match-ss-1.jpg" alt="2018 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-match-ss-2.jpg" alt="2018 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-match-ss-3.jpg" alt="2018 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-match-ss-4.jpg" alt="2018 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-match-ss-5.jpg" alt="2018 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-match-ss-6.jpg" alt="2018 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2018 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -972,16 +971,16 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2018-away-match-ss-1.jpg" alt="2018 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-match-ss-2.jpg" alt="2018 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-match-ss-3.jpg" alt="2018 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-match-ss-4.jpg" alt="2018 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-match-ss-5.jpg" alt="2018 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-match-ss-6.jpg" alt="2018 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2018-away-stadium-ss-1.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-stadium-ss-2.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-stadium-ss-3.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-stadium-ss-4.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-stadium-ss-5.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2018-away-stadium-ss-6.jpg" alt="2018 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2018 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -992,14 +991,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2018-away-stadium-ss-1.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-stadium-ss-2.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-stadium-ss-3.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-stadium-ss-4.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-stadium-ss-5.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2018-away-stadium-ss-6.jpg" alt="2018 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2016">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2016-away2-match-ss-1.jpg" alt="2016 Away 2 Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2016 Away 2</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -1012,11 +1016,24 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>XL</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2016-away2-match-ss-1.jpg" alt="2016 Away 2 Match" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2024">
 <article class="card missing match home">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2024 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>FJ1254-452</b><small class="verified">Code verified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2024-home-match-ss-1.jpg" alt="2024 Home Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2024-home-match-ss-2.jpg" alt="2024 Home Match" loading="lazy"></button>
@@ -1028,28 +1045,8 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2024-home-match-ss-8.jpg" alt="2024 Home Match" loading="lazy"></button>
 <button class="ph"><img src="photos/2024-home-match-ss-9.jpg" alt="2024 Home Match" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2024 Home</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>FJ1254-452</b><small class="verified">Code verified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT ADV</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 <article class="card missing stadium home">
-<div class="film">
-<button class="ph"><img src="photos/2024-home-stadium-ss-1.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-2.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-3.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-4.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-5.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-6.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-7.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-home-stadium-ss-8.jpg" alt="2024 Home Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2024 Home</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -1060,15 +1057,21 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2024-home-stadium-ss-1.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-2.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-3.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-4.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-5.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-6.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-7.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-home-stadium-ss-8.jpg" alt="2024 Home Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2015">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2015-away-match-ss-1.jpg" alt="2015 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2015-away-match-ss-2.webp" alt="2015 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2015 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -1080,8 +1083,22 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2015-away-match-ss-1.jpg" alt="2015 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2015-away-match-ss-2.webp" alt="2015 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
+<div class="data">
+<div class="who">
+<div class="top"><h2>2015 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
+</div>
+<div class="fld"><span class="lb">Code</span><b>640851-105</b><small class="unverified">Code unverified</small></div>
+<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
+<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
+<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
+<div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
 <div class="film">
 <button class="ph"><img src="photos/2015-away-stadium-ss-1.jpg" alt="2015 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2015-away-stadium-ss-2.jpg" alt="2015 Away Stadium" loading="lazy"></button>
@@ -1093,29 +1110,11 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <button class="ph"><img src="photos/2015-away-stadium-ss-8.jpg" alt="2015 Away Stadium" loading="lazy"></button>
 <button class="ph"><img src="photos/2015-away-stadium-ss-9.jpg" alt="2015 Away Stadium" loading="lazy"></button>
 </div>
-<div class="data">
-<div class="who">
-<div class="top"><h2>2015 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
-</div>
-<div class="fld"><span class="lb">Code</span><b>640851-105</b><small class="unverified">Code unverified</small></div>
-<div class="fld"><span class="lb">Technology</span><span>Dri-FIT</span></div>
-<div class="fld"><span class="lb">Size to order</span><b>L</b></div>
-<div class="fld"><span class="lb">Status</span><b class="status"></b></div>
-<div class="fld"><span class="lb">My size</span><b>–</b></div>
-</div>
 </article>
 </section>
 
 <section style="--year:2022">
 <article class="card missing match away">
-<div class="film">
-<button class="ph"><img src="photos/2022-away-match-ss-1.jpg" alt="2022 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-match-ss-2.jpg" alt="2022 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-match-ss-3.jpg" alt="2022 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-match-ss-4.jpg" alt="2022 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-match-ss-5.jpg" alt="2022 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-match-ss-6.jpg" alt="2022 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2022 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -1126,16 +1125,16 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2022-away-match-ss-1.jpg" alt="2022 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-match-ss-2.jpg" alt="2022 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-match-ss-3.jpg" alt="2022 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-match-ss-4.jpg" alt="2022 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-match-ss-5.jpg" alt="2022 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-match-ss-6.jpg" alt="2022 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2022-away-stadium-ss-1.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-stadium-ss-2.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-stadium-ss-3.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-stadium-ss-4.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-stadium-ss-5.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2022-away-stadium-ss-6.jpg" alt="2022 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2022 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -1146,22 +1145,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2022-away-stadium-ss-1.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-stadium-ss-2.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-stadium-ss-3.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-stadium-ss-4.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-stadium-ss-5.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2022-away-stadium-ss-6.jpg" alt="2022 Away Stadium" loading="lazy"></button>
+</div>
 </article>
 </section>
 
 <section style="--year:2024">
 <article class="card owned match away">
-<div class="film">
-<button class="ph"><img src="photos/2024-away-match-ss-1.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-2.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-3.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-4.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-5.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-6.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-7.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-8.jpg" alt="2024 Away Match" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-match-ss-9.jpg" alt="2024 Away Match" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2024 Away</h2><span class="rank"></span><span class="tag">Match</span><span class="tag st">Short sleeve</span></div>
@@ -1173,18 +1169,19 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>L</b></div>
 </div>
+<div class="film">
+<button class="ph"><img src="photos/2024-away-match-ss-1.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-2.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-3.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-4.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-5.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-6.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-7.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-8.jpg" alt="2024 Away Match" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-match-ss-9.jpg" alt="2024 Away Match" loading="lazy"></button>
+</div>
 </article>
 <article class="card missing stadium away">
-<div class="film">
-<button class="ph"><img src="photos/2024-away-stadium-ss-1.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-2.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-3.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-4.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-5.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-6.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-7.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-<button class="ph"><img src="photos/2024-away-stadium-ss-8.jpg" alt="2024 Away Stadium" loading="lazy"></button>
-</div>
 <div class="data">
 <div class="who">
 <div class="top"><h2>2024 Away</h2><span class="rank"></span><span class="tag st">Stadium</span><span class="tag st">Short sleeve</span></div>
@@ -1194,6 +1191,16 @@ body:has([value=special]:checked) .card:not(.special){display:none}
 <div class="fld"><span class="lb">Size to order</span><b>L</b></div>
 <div class="fld"><span class="lb">Status</span><b class="status"></b></div>
 <div class="fld"><span class="lb">My size</span><b>–</b></div>
+</div>
+<div class="film">
+<button class="ph"><img src="photos/2024-away-stadium-ss-1.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-2.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-3.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-4.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-5.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-6.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-7.jpg" alt="2024 Away Stadium" loading="lazy"></button>
+<button class="ph"><img src="photos/2024-away-stadium-ss-8.jpg" alt="2024 Away Stadium" loading="lazy"></button>
 </div>
 </article>
 </section>
